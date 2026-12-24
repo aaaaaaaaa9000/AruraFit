@@ -19,6 +19,8 @@ export interface LoginOptions {
   password: string;
   /** Button / accent colour of the login page. */
   accent?: string;
+  /** Browser-tab icon as a data: URI (inline, because files are behind the login). Keep in step with index.html. */
+  icon?: string;
   /** Paths that stay reachable without a session (health checks etc.). */
   publicPaths?: string[];
 }
@@ -121,6 +123,7 @@ export function installLogin(app: Express, opts: LoginOptions): void {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>تسجيل الدخول · ${name}</title>
+${opts.icon ? `<link rel="icon" type="image/svg+xml" href="${escapeHtml(opts.icon)}">` : ''}
 <style>
 :root{--accent:${accent};--bg:#f4f4f5;--card:#fff;--text:#18181b;--muted:#71717a;--line:#d4d4d8;--err:#b91c1c;--errbg:#fef2f2}
 @media (prefers-color-scheme:dark){:root{--bg:#09090b;--card:#18181b;--text:#fafafa;--muted:#a1a1aa;--line:#3f3f46;--err:#fca5a5;--errbg:#450a0a}}
