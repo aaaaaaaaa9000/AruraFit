@@ -20,6 +20,10 @@ import {
 } from './server/history';
 import { initUsage, reserve, usageStats } from './server/usage';
 
+// Browser-tab icon, inlined for the login page (same as index.html).
+const APP_ICON =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181B'/%3E%3Cpath d='M23 11 7 20l5 13 7-3v23h26V30l7 3 5-13-16-9c-2 5-5 7-9 7s-7-2-9-7z' fill='%23fff'/%3E%3Cpath d='M25 11c1 3 4 4 7 4s6-1 7-4z' fill='%23A1A1AA'/%3E%3C/svg%3E";
+
 const IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const maxImageBytes = config.maxImageMb * 1024 * 1024;
 
@@ -94,7 +98,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 // In-page login form + session cookie (only when APP_PASSWORD is set)
-installLogin(app, { appName: 'AruraFit', username: config.appUsername, password: config.appPassword, accent: '#18181b' });
+installLogin(app, { appName: 'AruraFit', username: config.appUsername, password: config.appPassword, accent: '#18181b', icon: APP_ICON });
 app.use('/api', express.json({ limit: `${config.maxJobPayloadMb}mb` }));
 
 app.get('/api/usage', (_req, res) => {
